@@ -171,4 +171,13 @@
   <data name="NoClassNameValue" xml:space="preserve">
     <value>Class Name must be informed</value>
   </data>
+  <data name="NoOpiApiJson" xml:space="preserve">
+    <value>You must select a JSON to OpenAPI/Swagger.</value>
+  </data>
+  <data name="NoFolderObjectsPath" xml:space="preserve">
+    <value>Select a directory for creating the .cs files for the objects.</value>
+  </data>
+  <data name="NoOpenapiNamespace" xml:space="preserve">
+    <value>Enter a Namespace</value>
+  </data>
 </root>

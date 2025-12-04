@@ -109,14 +109,26 @@
             btnJsonToClass = new System.Windows.Forms.Button();
             btnPropertiesToList = new System.Windows.Forms.Button();
             btnTableSqlToClass = new System.Windows.Forms.Button();
+            tpOpenApi = new System.Windows.Forms.TabPage();
+            btnOpenApiObjctsGenerate = new System.Windows.Forms.Button();
+            txtNamespace = new System.Windows.Forms.TextBox();
+            lblNamespace = new System.Windows.Forms.Label();
+            btnOpenApiJsonSelect = new System.Windows.Forms.Button();
+            txtOpenApiJsonPath = new System.Windows.Forms.TextBox();
+            lblOpenApiJsonPath = new System.Windows.Forms.Label();
+            btnObjectsFolderSelect = new System.Windows.Forms.Button();
+            txtFolderObjectsPath = new System.Windows.Forms.TextBox();
+            lblPathDirObjects = new System.Windows.Forms.Label();
             btnSortInputByZa = new System.Windows.Forms.Button();
             btnSortInputByAz = new System.Windows.Forms.Button();
+            chkOpenApiCarmelcase = new System.Windows.Forms.CheckBox();
             tcOptions.SuspendLayout();
             tpReplace.SuspendLayout();
             tpTemplate.SuspendLayout();
             tpToken.SuspendLayout();
             tpLoadList.SuspendLayout();
             tpAction.SuspendLayout();
+            tpOpenApi.SuspendLayout();
             SuspendLayout();
             // 
             // btnReplaceList
@@ -424,6 +436,7 @@
             tcOptions.Controls.Add(tpToken);
             tcOptions.Controls.Add(tpLoadList);
             tcOptions.Controls.Add(tpAction);
+            tcOptions.Controls.Add(tpOpenApi);
             tcOptions.Location = new System.Drawing.Point(11, 230);
             tcOptions.Margin = new System.Windows.Forms.Padding(4);
             tcOptions.Name = "tcOptions";
@@ -1005,6 +1018,113 @@
             btnTableSqlToClass.UseVisualStyleBackColor = true;
             btnTableSqlToClass.Click += btnTableSqlToClass_Click;
             // 
+            // tpOpenApi
+            // 
+            tpOpenApi.Controls.Add(chkOpenApiCarmelcase);
+            tpOpenApi.Controls.Add(btnOpenApiObjctsGenerate);
+            tpOpenApi.Controls.Add(txtNamespace);
+            tpOpenApi.Controls.Add(lblNamespace);
+            tpOpenApi.Controls.Add(btnOpenApiJsonSelect);
+            tpOpenApi.Controls.Add(txtOpenApiJsonPath);
+            tpOpenApi.Controls.Add(lblOpenApiJsonPath);
+            tpOpenApi.Controls.Add(btnObjectsFolderSelect);
+            tpOpenApi.Controls.Add(txtFolderObjectsPath);
+            tpOpenApi.Controls.Add(lblPathDirObjects);
+            tpOpenApi.Location = new System.Drawing.Point(4, 24);
+            tpOpenApi.Name = "tpOpenApi";
+            tpOpenApi.Padding = new System.Windows.Forms.Padding(3);
+            tpOpenApi.Size = new System.Drawing.Size(842, 257);
+            tpOpenApi.TabIndex = 5;
+            tpOpenApi.Text = "OpenApi";
+            tpOpenApi.UseVisualStyleBackColor = true;
+            // 
+            // btnOpenApiObjctsGenerate
+            // 
+            btnOpenApiObjctsGenerate.Location = new System.Drawing.Point(33, 175);
+            btnOpenApiObjctsGenerate.Margin = new System.Windows.Forms.Padding(4);
+            btnOpenApiObjctsGenerate.Name = "btnOpenApiObjctsGenerate";
+            btnOpenApiObjctsGenerate.Size = new System.Drawing.Size(236, 26);
+            btnOpenApiObjctsGenerate.TabIndex = 15;
+            btnOpenApiObjctsGenerate.Text = "Convert from OpenAPI to C# Objects";
+            btnOpenApiObjctsGenerate.UseVisualStyleBackColor = true;
+            btnOpenApiObjctsGenerate.Click += btnOpenApiObjctsGenerate_Click;
+            // 
+            // txtNamespace
+            // 
+            txtNamespace.Location = new System.Drawing.Point(87, 118);
+            txtNamespace.Margin = new System.Windows.Forms.Padding(4);
+            txtNamespace.Name = "txtNamespace";
+            txtNamespace.Size = new System.Drawing.Size(206, 23);
+            txtNamespace.TabIndex = 13;
+            // 
+            // lblNamespace
+            // 
+            lblNamespace.AutoSize = true;
+            lblNamespace.Location = new System.Drawing.Point(7, 121);
+            lblNamespace.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            lblNamespace.Name = "lblNamespace";
+            lblNamespace.Size = new System.Drawing.Size(72, 15);
+            lblNamespace.TabIndex = 12;
+            lblNamespace.Text = "Namespace:";
+            // 
+            // btnOpenApiJsonSelect
+            // 
+            btnOpenApiJsonSelect.Location = new System.Drawing.Point(573, 70);
+            btnOpenApiJsonSelect.Margin = new System.Windows.Forms.Padding(4);
+            btnOpenApiJsonSelect.Name = "btnOpenApiJsonSelect";
+            btnOpenApiJsonSelect.Size = new System.Drawing.Size(88, 26);
+            btnOpenApiJsonSelect.TabIndex = 11;
+            btnOpenApiJsonSelect.Text = "Load JSON";
+            btnOpenApiJsonSelect.UseVisualStyleBackColor = true;
+            btnOpenApiJsonSelect.Click += btnOpenApiJsonSelect_Click;
+            // 
+            // txtOpenApiJsonPath
+            // 
+            txtOpenApiJsonPath.Location = new System.Drawing.Point(124, 70);
+            txtOpenApiJsonPath.Margin = new System.Windows.Forms.Padding(4);
+            txtOpenApiJsonPath.Name = "txtOpenApiJsonPath";
+            txtOpenApiJsonPath.Size = new System.Drawing.Size(441, 23);
+            txtOpenApiJsonPath.TabIndex = 10;
+            // 
+            // lblOpenApiJsonPath
+            // 
+            lblOpenApiJsonPath.AutoSize = true;
+            lblOpenApiJsonPath.Location = new System.Drawing.Point(7, 73);
+            lblOpenApiJsonPath.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            lblOpenApiJsonPath.Name = "lblOpenApiJsonPath";
+            lblOpenApiJsonPath.Size = new System.Drawing.Size(115, 15);
+            lblOpenApiJsonPath.TabIndex = 9;
+            lblOpenApiJsonPath.Text = "OpenApi JSON path:";
+            // 
+            // btnObjectsFolderSelect
+            // 
+            btnObjectsFolderSelect.Location = new System.Drawing.Point(573, 19);
+            btnObjectsFolderSelect.Margin = new System.Windows.Forms.Padding(4);
+            btnObjectsFolderSelect.Name = "btnObjectsFolderSelect";
+            btnObjectsFolderSelect.Size = new System.Drawing.Size(88, 26);
+            btnObjectsFolderSelect.TabIndex = 8;
+            btnObjectsFolderSelect.Text = "Select";
+            btnObjectsFolderSelect.UseVisualStyleBackColor = true;
+            btnObjectsFolderSelect.Click += btnObjectsFolderSelect_Click;
+            // 
+            // txtFolderObjectsPath
+            // 
+            txtFolderObjectsPath.Location = new System.Drawing.Point(79, 22);
+            txtFolderObjectsPath.Margin = new System.Windows.Forms.Padding(4);
+            txtFolderObjectsPath.Name = "txtFolderObjectsPath";
+            txtFolderObjectsPath.Size = new System.Drawing.Size(486, 23);
+            txtFolderObjectsPath.TabIndex = 7;
+            // 
+            // lblPathDirObjects
+            // 
+            lblPathDirObjects.AutoSize = true;
+            lblPathDirObjects.Location = new System.Drawing.Point(7, 25);
+            lblPathDirObjects.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            lblPathDirObjects.Name = "lblPathDirObjects";
+            lblPathDirObjects.Size = new System.Drawing.Size(70, 15);
+            lblPathDirObjects.TabIndex = 6;
+            lblPathDirObjects.Text = "Path Folder:";
+            // 
             // btnSortInputByZa
             // 
             btnSortInputByZa.Location = new System.Drawing.Point(382, 520);
@@ -1026,6 +1146,16 @@
             btnSortInputByAz.Text = "Sort Input by AZ";
             btnSortInputByAz.UseVisualStyleBackColor = true;
             btnSortInputByAz.Click += btnSortInputByAz_Click;
+            // 
+            // chkOpenApiCarmelcase
+            // 
+            chkOpenApiCarmelcase.AutoSize = true;
+            chkOpenApiCarmelcase.Location = new System.Drawing.Point(355, 120);
+            chkOpenApiCarmelcase.Name = "chkOpenApiCarmelcase";
+            chkOpenApiCarmelcase.Size = new System.Drawing.Size(173, 19);
+            chkOpenApiCarmelcase.TabIndex = 16;
+            chkOpenApiCarmelcase.Text = "Converter para Carmel Case";
+            chkOpenApiCarmelcase.UseVisualStyleBackColor = true;
             // 
             // FrmText
             // 
@@ -1057,6 +1187,8 @@
             tpLoadList.PerformLayout();
             tpAction.ResumeLayout(false);
             tpAction.PerformLayout();
+            tpOpenApi.ResumeLayout(false);
+            tpOpenApi.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -1145,6 +1277,17 @@
         private System.Windows.Forms.CheckBox chkListFilesPath;
         private System.Windows.Forms.Button btnFileList;
         private System.Windows.Forms.CheckBox chkOnlyFilesName;
+        private System.Windows.Forms.TabPage tpOpenApi;
+        private System.Windows.Forms.Button btnOpenApiJsonSelect;
+        private System.Windows.Forms.TextBox txtOpenApiJsonPath;
+        private System.Windows.Forms.Label lblOpenApiJsonPath;
+        private System.Windows.Forms.Button btnObjectsFolderSelect;
+        private System.Windows.Forms.TextBox txtFolderObjectsPath;
+        private System.Windows.Forms.Label lblPathDirObjects;
+        private System.Windows.Forms.TextBox txtNamespace;
+        private System.Windows.Forms.Label lblNamespace;
+        private System.Windows.Forms.Button btnOpenApiObjctsGenerate;
+        private System.Windows.Forms.CheckBox chkOpenApiCarmelcase;
     }
 }
 

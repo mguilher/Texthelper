@@ -22,7 +22,7 @@ namespace TextHelper.Properties {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    internal class Resources {
+    public class Resources {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
@@ -36,7 +36,7 @@ namespace TextHelper.Properties {
         ///   Returns the cached ResourceManager instance used by this class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Resources.ResourceManager ResourceManager {
+        public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
                     global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("TextHelper.Properties.Resources", typeof(Resources).Assembly);
@@ -51,7 +51,7 @@ namespace TextHelper.Properties {
         ///   resource lookups using this strongly typed resource class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Globalization.CultureInfo Culture {
+        public static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
@@ -63,7 +63,7 @@ namespace TextHelper.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Alert.
         /// </summary>
-        internal static string Alert {
+        public static string Alert {
             get {
                 return ResourceManager.GetString("Alert", resourceCulture);
             }
@@ -72,7 +72,7 @@ namespace TextHelper.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Line of tokens must be informed.
         /// </summary>
-        internal static string LoadTokensEmpty {
+        public static string LoadTokensEmpty {
             get {
                 return ResourceManager.GetString("LoadTokensEmpty", resourceCulture);
             }
@@ -81,7 +81,7 @@ namespace TextHelper.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Entered value does not contain the separator.
         /// </summary>
-        internal static string LoadTokensNotContainsSeparator {
+        public static string LoadTokensNotContainsSeparator {
             get {
                 return ResourceManager.GetString("LoadTokensNotContainsSeparator", resourceCulture);
             }
@@ -90,7 +90,7 @@ namespace TextHelper.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Class Name must be informed.
         /// </summary>
-        internal static string NoClassNameValue {
+        public static string NoClassNameValue {
             get {
                 return ResourceManager.GetString("NoClassNameValue", resourceCulture);
             }
@@ -99,25 +99,52 @@ namespace TextHelper.Properties {
         /// <summary>
         ///   Looks up a localized string similar to No end value.
         /// </summary>
-        internal static string NoEndValue {
+        public static string NoEndValue {
             get {
                 return ResourceManager.GetString("NoEndValue", resourceCulture);
             }
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Select a directory for creating the .cs files for the objects..
+        /// </summary>
+        public static string NoFolderObjectsPath {
+            get {
+                return ResourceManager.GetString("NoFolderObjectsPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No input value.
         /// </summary>
-        internal static string NoInputValue {
+        public static string NoInputValue {
             get {
                 return ResourceManager.GetString("NoInputValue", resourceCulture);
             }
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enter a Namespace.
+        /// </summary>
+        public static string NoOpenapiNamespace {
+            get {
+                return ResourceManager.GetString("NoOpenapiNamespace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You must select a JSON to OpenAPI/Swagger..
+        /// </summary>
+        public static string NoOpiApiJson {
+            get {
+                return ResourceManager.GetString("NoOpiApiJson", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No output value.
         /// </summary>
-        internal static string NoOutputValue {
+        public static string NoOutputValue {
             get {
                 return ResourceManager.GetString("NoOutputValue", resourceCulture);
             }
@@ -126,7 +153,7 @@ namespace TextHelper.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Quantity to replicate is empty.
         /// </summary>
-        internal static string NoQuantityToReplicate {
+        public static string NoQuantityToReplicate {
             get {
                 return ResourceManager.GetString("NoQuantityToReplicate", resourceCulture);
             }
@@ -135,7 +162,7 @@ namespace TextHelper.Properties {
         /// <summary>
         ///   Looks up a localized string similar to No replace token value.
         /// </summary>
-        internal static string NoReplaceToken {
+        public static string NoReplaceToken {
             get {
                 return ResourceManager.GetString("NoReplaceToken", resourceCulture);
             }
@@ -144,7 +171,7 @@ namespace TextHelper.Properties {
         /// <summary>
         ///   Looks up a localized string similar to No separator value.
         /// </summary>
-        internal static string NoSeparatorValue {
+        public static string NoSeparatorValue {
             get {
                 return ResourceManager.GetString("NoSeparatorValue", resourceCulture);
             }
@@ -153,7 +180,7 @@ namespace TextHelper.Properties {
         /// <summary>
         ///   Looks up a localized string similar to No start value.
         /// </summary>
-        internal static string NoStartValue {
+        public static string NoStartValue {
             get {
                 return ResourceManager.GetString("NoStartValue", resourceCulture);
             }
@@ -162,7 +189,7 @@ namespace TextHelper.Properties {
         /// <summary>
         ///   Looks up a localized string similar to No template value.
         /// </summary>
-        internal static string NoTemplateData {
+        public static string NoTemplateData {
             get {
                 return ResourceManager.GetString("NoTemplateData", resourceCulture);
             }
@@ -171,7 +198,7 @@ namespace TextHelper.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Input Type Name.
         /// </summary>
-        internal static string NoTypeNameData {
+        public static string NoTypeNameData {
             get {
                 return ResourceManager.GetString("NoTypeNameData", resourceCulture);
             }
@@ -180,7 +207,7 @@ namespace TextHelper.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Input Variable Name.
         /// </summary>
-        internal static string NoVariableNameData {
+        public static string NoVariableNameData {
             get {
                 return ResourceManager.GetString("NoVariableNameData", resourceCulture);
             }
@@ -189,7 +216,7 @@ namespace TextHelper.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Number of tokens different from items per line.
         /// </summary>
-        internal static string NumberDifferentReplaceToken {
+        public static string NumberDifferentReplaceToken {
             get {
                 return ResourceManager.GetString("NumberDifferentReplaceToken", resourceCulture);
             }
@@ -198,7 +225,7 @@ namespace TextHelper.Properties {
         /// <summary>
         ///   Looks up a localized string similar to JSON is Object query from select Array must be informed.
         /// </summary>
-        internal static string ParserJsonNoQuery {
+        public static string ParserJsonNoQuery {
             get {
                 return ResourceManager.GetString("ParserJsonNoQuery", resourceCulture);
             }
@@ -207,7 +234,7 @@ namespace TextHelper.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Quantity to replicate must be integer.
         /// </summary>
-        internal static string QuantityToReplicateInt {
+        public static string QuantityToReplicateInt {
             get {
                 return ResourceManager.GetString("QuantityToReplicateInt", resourceCulture);
             }
@@ -216,7 +243,7 @@ namespace TextHelper.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Token already added.
         /// </summary>
-        internal static string ReplaceTokenAlready {
+        public static string ReplaceTokenAlready {
             get {
                 return ResourceManager.GetString("ReplaceTokenAlready", resourceCulture);
             }

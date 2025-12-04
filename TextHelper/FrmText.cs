@@ -1130,7 +1130,7 @@ namespace TextHelper
                     {
                         int start = s.LastIndexOf("\\");
                         int end = s.LastIndexOf(".");
-                        sb.AppendLine(s.Substring(start + 1, end- start-1));
+                        sb.AppendLine(s.Substring(start + 1, end - start - 1));
                     }
                     else if (chkListFilesPath.Checked)
                     {
@@ -1143,6 +1143,57 @@ namespace TextHelper
                 }
 
                 txtInput.Text = sb.ToString();
+            }
+        }
+
+        private void btnOpenApiObjctsGenerate_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtOpenApiJsonPath.Text))
+            {
+                MessageBox.Show(Resources.NoOpiApiJson, Resources.Alert);
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtFolderObjectsPath.Text))
+            {
+                MessageBox.Show(Resources.NoFolderObjectsPath, Resources.Alert);
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtNamespace.Text))
+            {
+                MessageBox.Show(Resources.NoOpenapiNamespace, Resources.Alert);
+                return;
+            }
+
+            var parser = new OpenApiParser();
+            //parser.Parse(txtOpenApiJsonPath.Text, txtNamespace.Text, txtFolderObjectsPath.Text, chkOpenApiCarmelcase.Checked);
+            txtOutput.Text=parser.MakeClasses(txtOpenApiJsonPath.Text, txtNamespace.Text, txtFolderObjectsPath.Text, chkOpenApiCarmelcase.Checked);
+        }
+
+        private void btnObjectsFolderSelect_Click(object sender, EventArgs e)
+        {
+            FolderBrowserDialog dlg = new()
+            {
+                Description = "Select the folder containing the objects",
+                ShowNewFolderButton = false
+            };
+            if (dlg.ShowDialog() == DialogResult.OK)
+            {
+                txtFolderObjectsPath.Text = dlg.SelectedPath;
+            }
+        }
+
+        private void btnOpenApiJsonSelect_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog dlg = new()
+            {
+                Filter = "txt files (*.txt)|*.txt|Json files (*.json)|*.json",
+                FilterIndex = 2
+            };
+            if (dlg.ShowDialog() == DialogResult.OK)
+            {
+                txtOpenApiJsonPath.Text = dlg.FileName;
             }
         }
     }
