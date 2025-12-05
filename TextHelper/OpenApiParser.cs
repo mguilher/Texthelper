@@ -37,6 +37,10 @@ namespace TextHelper
         {
             if (string.IsNullOrEmpty(format))
             {
+                if (openApiType.Contains("Null,"))
+                {
+                    openApiType = openApiType.Replace("Null,", "").Trim();
+                }
                 return openApiType.ToLower() switch
                 {
                     "string" => "string",
@@ -51,16 +55,17 @@ namespace TextHelper
 
             if (openApiType.Contains(","))
             {
-                var types = openApiType.Split(',').Select(t => t.Trim()).ToList();
-                if (types.Contains("Null"))
+                List<string> types = openApiType.Split(',').Select(t => t.Trim()).ToList();
+                if (types.Contains("Null", StringComparer.InvariantCultureIgnoreCase))
                 {
-                    var nonNullType = types.FirstOrDefault(t => t != "Null");
+                    var nonNullType = types.FirstOrDefault(t => t.ToLower() != "null");
                     if (nonNullType != null)
                     {
                         return MapOpenApiTypeToCSharpType(nonNullType, format) + "?";
                     }
                 }
             }
+
 
             if (openApiType == "String" && format == "date-time")
             {
@@ -98,43 +103,6 @@ namespace TextHelper
             }
 
             return $"{openApiType}--{format}";
-        }
-        private string MakeInnerClass(string name, IOpenApiSchema component, bool toCamelCase)
-        {
-            var sb = new StringBuilder();
-            sb.AppendLine($"public class {ChangeName(name, toCamelCase)}");
-            sb.AppendLine("{");
-            foreach (var property in component.Properties)
-            {
-
-                if ((property.Value.Type == JsonSchemaType.Object) || (property.Value.Type == (JsonSchemaType.Null | JsonSchemaType.Object)))
-                {
-                    var refType = property.Value as OpenApiSchemaReference;
-                    if (refType != null)
-                    {
-                        var refTypeName = refType.Reference.Id;
-                        sb.AppendLine($"    public {ChangeName(refTypeName, toCamelCase)} {ChangeName(property.Key, toCamelCase)} {{ get; set; }}");
-                        continue;
-                    }
-                }
-                else if ((property.Value.Type == JsonSchemaType.Array) || (property.Value.Type == (JsonSchemaType.Null | JsonSchemaType.Array)))
-                {
-                    var refType = property.Value.Items as OpenApiSchemaReference;
-                    if (refType != null)
-                    {
-                        var refTypeName = refType.Reference.Id;
-                        sb.AppendLine($"    public List<{ChangeName(refTypeName, toCamelCase)}> {ChangeName(property.Key, toCamelCase)} {{ get; set; }}");
-                        continue;
-                    }
-                }
-                else
-                {
-                    sb.AppendLine($"    public {MapOpenApiTypeToCSharpType(property.Value.Type.Value.ToString(), property.Value.Format)} {ChangeName(property.Key, toCamelCase)} {{ get; set; }}");
-                }
-            }
-            sb.AppendLine("}");
-
-            return sb.ToString();
         }
         private void MakeClassFile(string name, IOpenApiSchema component, string objectNamespace, string outputDir, bool toCamelCase)
         {
@@ -194,7 +162,7 @@ namespace TextHelper
             }
         }
 
-        public void BindNamespaceToPath(IOpenApiSchema schema,string objectNamespace)
+        public void BindNamespaceToPath(IOpenApiSchema schema, string objectNamespace)
         {
             if (schema == null) return;
 
@@ -230,7 +198,7 @@ namespace TextHelper
                 }
             }
 
-            
+
         }
 
         private string PathMethod(string method, string actionName, string pathName, OpenApiOperation operation, bool hasToken, string objectNamespace, string outputDir, bool toCamelCase)
@@ -248,17 +216,19 @@ namespace TextHelper
 
                 if (operation.Parameters != null)
                 {
+                    int paramIndex = 0;
                     foreach (var param in operation.Parameters)
                     {
                         if (param.In == ParameterLocation.Path)
                         {
                             pathParameters.Append($"/{{{param.Name}}}");
-                            parameters.Append($"{MapOpenApiTypeToCSharpType(param.Schema.Type.Value.ToString(), param.Schema.Format)} {ChangeName(param.Name, toCamelCase)}, ");
+                            parameters.Append($"{MapOpenApiTypeToCSharpType(param.Schema.Type.Value.ToString(), param.Schema.Format)} {ChangeName(param.Name, toCamelCase)}{(paramIndex == operation.Parameters.Count - 1 ? "" : ", ")}");
                         }
                         else if (param.In == ParameterLocation.Query)
                         {
-                            parameters.Append($"{MapOpenApiTypeToCSharpType(param.Schema.Type.Value.ToString(), param.Schema.Format)} {ChangeName(param.Name, toCamelCase)}, ");
+                            parameters.Append($"{MapOpenApiTypeToCSharpType(param.Schema.Type.Value.ToString(), param.Schema.Format)} {ChangeName(param.Name, toCamelCase)}{(paramIndex == operation.Parameters.Count - 1 ? "" : ", ")}");
                         }
+                        paramIndex++;
                     }
                 }
 
@@ -301,7 +271,9 @@ namespace TextHelper
 
                 string returnType = refType != null ? $"{ChangeName(refType.Reference.Id, toCamelCase)}" : "string";
 
-                if(dicPathsNamespace.ContainsKey(returnType) == false)
+                string parametersStr = parameters.ToString();
+
+                if (dicPathsNamespace.ContainsKey(returnType) == false)
                 {
                     dicPathsNamespace.Add(returnType, $"{objectNamespace}.Responses");
                 }
@@ -309,12 +281,12 @@ namespace TextHelper
                 sb.Append($"    Task<{returnType}> {ChangeName(actionName, toCamelCase)}Async (");
                 if (hasToken)
                 {
-                    sb.Append("[Authorize(scheme: \"Bearer\")] string token, ");
+                    sb.Append($"[Authorize(scheme: \"Bearer\")] string token{(string.IsNullOrWhiteSpace(parametersStr) && string.IsNullOrWhiteSpace(requestBodyType) ? "" : ",")} ");
                 }
-                sb.Append(parameters.ToString());
+                sb.Append(parametersStr);
                 if (!string.IsNullOrEmpty(requestBodyType))
                 {
-                    sb.Append($"[Body] {requestBodyType} body");
+                    sb.Append($"{(string.IsNullOrWhiteSpace(parametersStr) ? "" : ",")}[Body] {requestBodyType} body");
                 }
                 sb.AppendLine(");");
                 sb.AppendLine();
@@ -326,13 +298,15 @@ namespace TextHelper
 
                 if (operation.Parameters != null)
                 {
+                    int paramIndex = 0;
                     foreach (var param in operation.Parameters)
                     {
                         if (param.In == ParameterLocation.Path)
                         {
                             pathParameters.Append($"/{{{param.Name}}}");
-                            parameters.Append($"{MapOpenApiTypeToCSharpType(param.Schema.Type.Value.ToString(), param.Schema.Format)} {ChangeName(param.Name, toCamelCase)}, ");
+                            parameters.Append($"{MapOpenApiTypeToCSharpType(param.Schema.Type.Value.ToString(), param.Schema.Format)} {ChangeName(param.Name, toCamelCase)}{(paramIndex == operation.Parameters.Count - 1 ? "" : ", ")}");
                         }
+                        paramIndex++;
                     }
                 }
 
@@ -357,14 +331,16 @@ namespace TextHelper
 
                 sb.AppendLine($" [{method}(\"{pathName}{pathParameters}\")]");
                 sb.Append($"    Task<string> {ChangeName(actionName, toCamelCase)}Async (");
+                string parametersStr = parameters.ToString();
                 if (hasToken)
                 {
-                    sb.Append("[Authorize(scheme: \"Bearer\")] string token, ");
+                    sb.Append($"[Authorize(scheme: \"Bearer\")] string token{(string.IsNullOrWhiteSpace(parametersStr) && string.IsNullOrWhiteSpace(requestBodyType) ? "" : ",")} ");
                 }
-                sb.Append(parameters.ToString());
-                if (!string.IsNullOrEmpty(requestBodyType)) 
-                { 
-                    sb.Append($"[Body] {requestBodyType} body");
+
+                sb.Append(parametersStr);
+                if (!string.IsNullOrEmpty(requestBodyType))
+                {
+                    sb.Append($"{(string.IsNullOrWhiteSpace(parametersStr) ? "" : ",")}[Body] {requestBodyType} body");
                 }
                 sb.AppendLine(");");
                 sb.AppendLine();
@@ -399,8 +375,8 @@ namespace TextHelper
                     var method = operation.Key.ToString();
                     var operationId = operation.Value.OperationId;
 
-                    return PathMethod(ChangeName(method, toCamelCase), actionName, pathName, operation.Value, hasToken, objectNamespace, outputDir, toCamelCase);
-                    
+                    return PathMethod(ChangeName(method.ToLower(), toCamelCase), actionName, pathName, operation.Value, hasToken, objectNamespace, outputDir, toCamelCase);
+
                 }
             }
 
@@ -442,7 +418,7 @@ namespace TextHelper
                     {
                         MakeClassFile(component.Key, component.Value, objectNamespace, outputDir, toCamelCase);
                     }
-                        
+
                 }
             }
 
@@ -453,6 +429,8 @@ namespace TextHelper
                 writer.WriteLine("using Refit; ");
                 writer.WriteLine("using System.Threading.Tasks;");
                 writer.WriteLine("using System.Collections.Generic;");
+                writer.WriteLine($"using {objectNamespace}.Requests;");
+                writer.WriteLine($"using {objectNamespace}.Responses;");
                 writer.WriteLine("");
                 writer.WriteLine("namespace " + objectNamespace);
                 writer.WriteLine("{");
@@ -475,76 +453,6 @@ namespace TextHelper
             }
             return sb.ToString();
         }
-        public void Parse(string openApipath, string objectNamespace, string outputDir, bool toCamelCase)
-        {
-            var (openApiDocument, _) = OpenApiDocument.LoadAsync(openApipath).GetAwaiter().GetResult();
 
-            foreach (var component in openApiDocument.Components.Schemas)
-            {
-                var pathObjectFile = System.IO.Path.Combine(outputDir, $"{component.Key}.cs");
-                using (var writer = new System.IO.StreamWriter(pathObjectFile, false, Encoding.UTF8))
-                {
-                    var dicInnerClass = new Dictionary<string, string>();
-
-                    writer.WriteLine("using System;");
-                    writer.WriteLine("using System.Collections.Generic;");
-                    writer.WriteLine();
-                    writer.WriteLine($"namespace {objectNamespace}");
-                    writer.WriteLine("{");
-                    writer.WriteLine($"// Auto-generated class for {ChangeName(component.Key, toCamelCase)}");
-                    writer.WriteLine($"public class {ChangeName(component.Key, toCamelCase)}");
-                    writer.WriteLine("{");
-                    foreach (var property in component.Value.Properties)
-                    {
-
-                        if ((property.Value.Type == JsonSchemaType.Object) || (property.Value.Type == (JsonSchemaType.Null | JsonSchemaType.Object)))
-                        {
-                            var refType = property.Value as OpenApiSchemaReference;
-                            if (refType != null)
-                            {
-                                var refTypeName = refType.Reference.Id;
-                                writer.WriteLine($"    public {ChangeName(refTypeName, toCamelCase)} {ChangeName(property.Key, toCamelCase)} {{ get; set; }}");
-                                if (!dicInnerClass.ContainsKey(refTypeName))
-                                {
-                                    dicInnerClass.Add(refTypeName, MakeInnerClass(refTypeName, refType, toCamelCase));
-                                }
-                                continue;
-                            }
-                        }
-                        else if ((property.Value.Type == JsonSchemaType.Array) || (property.Value.Type == (JsonSchemaType.Null | JsonSchemaType.Array)))
-                        {
-                            var refType = property.Value.Items as OpenApiSchemaReference;
-                            if (refType != null)
-                            {
-                                var refTypeName = refType.Reference.Id;
-                                writer.WriteLine($"    public List<{ChangeName(refTypeName, toCamelCase)}> {ChangeName(property.Key, toCamelCase)} {{ get; set; }}");
-                                if (!dicInnerClass.ContainsKey(refTypeName))
-                                {
-                                    dicInnerClass.Add(refTypeName, MakeInnerClass(refTypeName, refType, toCamelCase));
-                                }
-                                continue;
-                            }
-                        }
-                        else
-                        {
-                            writer.WriteLine($"    public {MapOpenApiTypeToCSharpType(property.Value.Type.Value.ToString(), property.Value.Format)} {ChangeName(property.Key, toCamelCase)} {{ get; set; }}");
-                        }
-                    }
-                    writer.WriteLine("}");
-
-                    foreach (var innerClass in dicInnerClass)
-                    {
-                        writer.WriteLine();
-                        writer.WriteLine($"// Auto-generated inner class for {ChangeName(innerClass.Key, toCamelCase)}");
-                        writer.WriteLine(innerClass.Value);
-                    }
-
-                    writer.WriteLine("}");
-                    writer.Flush();
-                    writer.Close();
-                }
-
-            }
-        }
     }
 }

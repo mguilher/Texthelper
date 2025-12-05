@@ -1168,7 +1168,11 @@ namespace TextHelper
 
             var parser = new OpenApiParser();
             //parser.Parse(txtOpenApiJsonPath.Text, txtNamespace.Text, txtFolderObjectsPath.Text, chkOpenApiCarmelcase.Checked);
-            txtOutput.Text=parser.MakeClasses(txtOpenApiJsonPath.Text, txtNamespace.Text, txtFolderObjectsPath.Text, chkOpenApiCarmelcase.Checked);
+            txtOutput.Text = parser.MakeClasses(txtOpenApiJsonPath.Text, txtNamespace.Text, txtFolderObjectsPath.Text, chkOpenApiCarmelcase.Checked);
+
+            var values = new string[] { txtOpenApiJsonPath.Text, txtNamespace.Text, txtFolderObjectsPath.Text, chkOpenApiCarmelcase.Checked.ToString() };
+
+            File.WriteAllLines("OpenApiLastConfig.txt", values);
         }
 
         private void btnObjectsFolderSelect_Click(object sender, EventArgs e)
@@ -1194,6 +1198,76 @@ namespace TextHelper
             if (dlg.ShowDialog() == DialogResult.OK)
             {
                 txtOpenApiJsonPath.Text = dlg.FileName;
+            }
+        }
+
+        private void btnLoadDll_Click(object sender, EventArgs e)
+        {
+            cbDllNamespaces.Items.Clear();
+            if (string.IsNullOrWhiteSpace(txtDllFile.Text))
+            {
+                OpenFileDialog dlg = new OpenFileDialog
+                {
+                    Filter = "DLL files (*.dll)|*.dll",
+                    FilterIndex = 1
+                };
+                if (dlg.ShowDialog() == DialogResult.OK)
+                {
+                    txtDllFile.Text = dlg.FileName;
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(txtDllFile.Text))
+            {
+                var parser = new DLLParser(msg => txtOutput.Text += msg + Environment.NewLine);
+                var namespaces = parser.GetAllNamespacesInAssembly(txtDllFile.Text);
+                cbDllNamespaces.Items.AddRange(namespaces.ToArray());
+            }
+        }
+
+        private void cbDllNamespaces_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            ComboBox comboBox = (ComboBox)sender;
+
+            string ns = comboBox.SelectedItem.ToString();
+
+            if (!string.IsNullOrEmpty(ns))
+            {
+                MessageBox.Show($"Selected namespace: {ns}");
+                txtDllSelectNamespace.Text = ns;
+            }
+        }
+
+        private void btnDllParserEntitisMap_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtDllFile.Text))
+            {
+                MessageBox.Show(Resources.NoDllFilePath, Resources.Alert);
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtDllSelectNamespace.Text))
+            {
+                MessageBox.Show(Resources.NoDllNamespace, Resources.Alert);
+                return;
+            }
+
+            var parser = new DLLParser(msg => txtOutput.Text += msg + Environment.NewLine);
+            txtOutput.Text = parser.ToEntityMapClass(txtDllFile.Text, txtDllSelectNamespace.Text, txtDllRemoveFromObjectName.Text, chkDllToLower.Checked);
+        }
+
+        private void btnOpenapilastConfig_Click(object sender, EventArgs e)
+        {
+            if (File.Exists("OpenApiLastConfig.txt"))
+            {
+                var values = File.ReadAllLines("OpenApiLastConfig.txt");
+                if (values.Length >= 4)
+                {
+                    txtOpenApiJsonPath.Text = values[0];
+                    txtNamespace.Text = values[1];
+                    txtFolderObjectsPath.Text = values[2];
+                    chkOpenApiCarmelcase.Checked = bool.Parse(values[3]);
+                }
             }
         }
     }

@@ -97,6 +97,24 @@ namespace TextHelper.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No Dll File Path.
+        /// </summary>
+        public static string NoDllFilePath {
+            get {
+                return ResourceManager.GetString("NoDllFilePath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select Namespace required.
+        /// </summary>
+        public static string NoDllNamespace {
+            get {
+                return ResourceManager.GetString("NoDllNamespace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No end value.
         /// </summary>
         public static string NoEndValue {

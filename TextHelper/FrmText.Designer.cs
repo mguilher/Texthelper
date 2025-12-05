@@ -110,6 +110,7 @@
             btnPropertiesToList = new System.Windows.Forms.Button();
             btnTableSqlToClass = new System.Windows.Forms.Button();
             tpOpenApi = new System.Windows.Forms.TabPage();
+            chkOpenApiCarmelcase = new System.Windows.Forms.CheckBox();
             btnOpenApiObjctsGenerate = new System.Windows.Forms.Button();
             txtNamespace = new System.Windows.Forms.TextBox();
             lblNamespace = new System.Windows.Forms.Label();
@@ -119,9 +120,21 @@
             btnObjectsFolderSelect = new System.Windows.Forms.Button();
             txtFolderObjectsPath = new System.Windows.Forms.TextBox();
             lblPathDirObjects = new System.Windows.Forms.Label();
+            tpDll = new System.Windows.Forms.TabPage();
+            chkDllToLower = new System.Windows.Forms.CheckBox();
+            txtDllRemoveFromObjectName = new System.Windows.Forms.TextBox();
+            lblDllRemoveFromObjectName = new System.Windows.Forms.Label();
+            btnDllParserEntitisMap = new System.Windows.Forms.Button();
+            txtDllSelectNamespace = new System.Windows.Forms.TextBox();
+            lblDllSelectNamespace = new System.Windows.Forms.Label();
+            lblDllNamespace = new System.Windows.Forms.Label();
+            cbDllNamespaces = new System.Windows.Forms.ComboBox();
+            btnLoadDll = new System.Windows.Forms.Button();
+            txtDllFile = new System.Windows.Forms.TextBox();
+            lblDllFile = new System.Windows.Forms.Label();
             btnSortInputByZa = new System.Windows.Forms.Button();
             btnSortInputByAz = new System.Windows.Forms.Button();
-            chkOpenApiCarmelcase = new System.Windows.Forms.CheckBox();
+            btnOpenapilastConfig = new System.Windows.Forms.Button();
             tcOptions.SuspendLayout();
             tpReplace.SuspendLayout();
             tpTemplate.SuspendLayout();
@@ -129,6 +142,7 @@
             tpLoadList.SuspendLayout();
             tpAction.SuspendLayout();
             tpOpenApi.SuspendLayout();
+            tpDll.SuspendLayout();
             SuspendLayout();
             // 
             // btnReplaceList
@@ -437,6 +451,7 @@
             tcOptions.Controls.Add(tpLoadList);
             tcOptions.Controls.Add(tpAction);
             tcOptions.Controls.Add(tpOpenApi);
+            tcOptions.Controls.Add(tpDll);
             tcOptions.Location = new System.Drawing.Point(11, 230);
             tcOptions.Margin = new System.Windows.Forms.Padding(4);
             tcOptions.Name = "tcOptions";
@@ -1020,6 +1035,7 @@
             // 
             // tpOpenApi
             // 
+            tpOpenApi.Controls.Add(btnOpenapilastConfig);
             tpOpenApi.Controls.Add(chkOpenApiCarmelcase);
             tpOpenApi.Controls.Add(btnOpenApiObjctsGenerate);
             tpOpenApi.Controls.Add(txtNamespace);
@@ -1037,6 +1053,16 @@
             tpOpenApi.TabIndex = 5;
             tpOpenApi.Text = "OpenApi";
             tpOpenApi.UseVisualStyleBackColor = true;
+            // 
+            // chkOpenApiCarmelcase
+            // 
+            chkOpenApiCarmelcase.AutoSize = true;
+            chkOpenApiCarmelcase.Location = new System.Drawing.Point(355, 120);
+            chkOpenApiCarmelcase.Name = "chkOpenApiCarmelcase";
+            chkOpenApiCarmelcase.Size = new System.Drawing.Size(173, 19);
+            chkOpenApiCarmelcase.TabIndex = 16;
+            chkOpenApiCarmelcase.Text = "Converter para Carmel Case";
+            chkOpenApiCarmelcase.UseVisualStyleBackColor = true;
             // 
             // btnOpenApiObjctsGenerate
             // 
@@ -1125,6 +1151,132 @@
             lblPathDirObjects.TabIndex = 6;
             lblPathDirObjects.Text = "Path Folder:";
             // 
+            // tpDll
+            // 
+            tpDll.Controls.Add(chkDllToLower);
+            tpDll.Controls.Add(txtDllRemoveFromObjectName);
+            tpDll.Controls.Add(lblDllRemoveFromObjectName);
+            tpDll.Controls.Add(btnDllParserEntitisMap);
+            tpDll.Controls.Add(txtDllSelectNamespace);
+            tpDll.Controls.Add(lblDllSelectNamespace);
+            tpDll.Controls.Add(lblDllNamespace);
+            tpDll.Controls.Add(cbDllNamespaces);
+            tpDll.Controls.Add(btnLoadDll);
+            tpDll.Controls.Add(txtDllFile);
+            tpDll.Controls.Add(lblDllFile);
+            tpDll.Location = new System.Drawing.Point(4, 24);
+            tpDll.Name = "tpDll";
+            tpDll.Padding = new System.Windows.Forms.Padding(3);
+            tpDll.Size = new System.Drawing.Size(842, 257);
+            tpDll.TabIndex = 6;
+            tpDll.Text = "C# Dll";
+            tpDll.UseVisualStyleBackColor = true;
+            // 
+            // chkDllToLower
+            // 
+            chkDllToLower.AutoSize = true;
+            chkDllToLower.Location = new System.Drawing.Point(308, 134);
+            chkDllToLower.Name = "chkDllToLower";
+            chkDllToLower.Size = new System.Drawing.Size(95, 19);
+            chkDllToLower.TabIndex = 38;
+            chkDllToLower.Text = "Use To Lower";
+            chkDllToLower.UseVisualStyleBackColor = true;
+            // 
+            // txtDllRemoveFromObjectName
+            // 
+            txtDllRemoveFromObjectName.Location = new System.Drawing.Point(172, 98);
+            txtDllRemoveFromObjectName.Margin = new System.Windows.Forms.Padding(4);
+            txtDllRemoveFromObjectName.Name = "txtDllRemoveFromObjectName";
+            txtDllRemoveFromObjectName.Size = new System.Drawing.Size(247, 23);
+            txtDllRemoveFromObjectName.TabIndex = 21;
+            // 
+            // lblDllRemoveFromObjectName
+            // 
+            lblDllRemoveFromObjectName.AutoSize = true;
+            lblDllRemoveFromObjectName.Location = new System.Drawing.Point(7, 101);
+            lblDllRemoveFromObjectName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            lblDllRemoveFromObjectName.Name = "lblDllRemoveFromObjectName";
+            lblDllRemoveFromObjectName.Size = new System.Drawing.Size(157, 15);
+            lblDllRemoveFromObjectName.TabIndex = 20;
+            lblDllRemoveFromObjectName.Text = "Remove From Object Name:";
+            // 
+            // btnDllParserEntitisMap
+            // 
+            btnDllParserEntitisMap.Location = new System.Drawing.Point(4, 129);
+            btnDllParserEntitisMap.Margin = new System.Windows.Forms.Padding(4);
+            btnDllParserEntitisMap.Name = "btnDllParserEntitisMap";
+            btnDllParserEntitisMap.Size = new System.Drawing.Size(277, 26);
+            btnDllParserEntitisMap.TabIndex = 19;
+            btnDllParserEntitisMap.Text = "Objects as C# Dictionary Column Mappings";
+            btnDllParserEntitisMap.UseVisualStyleBackColor = true;
+            btnDllParserEntitisMap.Click += btnDllParserEntitisMap_Click;
+            // 
+            // txtDllSelectNamespace
+            // 
+            txtDllSelectNamespace.Location = new System.Drawing.Point(124, 67);
+            txtDllSelectNamespace.Margin = new System.Windows.Forms.Padding(4);
+            txtDllSelectNamespace.Name = "txtDllSelectNamespace";
+            txtDllSelectNamespace.Size = new System.Drawing.Size(606, 23);
+            txtDllSelectNamespace.TabIndex = 18;
+            // 
+            // lblDllSelectNamespace
+            // 
+            lblDllSelectNamespace.AutoSize = true;
+            lblDllSelectNamespace.Location = new System.Drawing.Point(10, 70);
+            lblDllSelectNamespace.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            lblDllSelectNamespace.Name = "lblDllSelectNamespace";
+            lblDllSelectNamespace.Size = new System.Drawing.Size(106, 15);
+            lblDllSelectNamespace.TabIndex = 17;
+            lblDllSelectNamespace.Text = "Select Namespace:";
+            // 
+            // lblDllNamespace
+            // 
+            lblDllNamespace.AutoSize = true;
+            lblDllNamespace.Location = new System.Drawing.Point(7, 40);
+            lblDllNamespace.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            lblDllNamespace.Name = "lblDllNamespace";
+            lblDllNamespace.Size = new System.Drawing.Size(77, 15);
+            lblDllNamespace.TabIndex = 16;
+            lblDllNamespace.Text = "Namespaces:";
+            // 
+            // cbDllNamespaces
+            // 
+            cbDllNamespaces.FormattingEnabled = true;
+            cbDllNamespaces.Location = new System.Drawing.Point(91, 37);
+            cbDllNamespaces.Name = "cbDllNamespaces";
+            cbDllNamespaces.Size = new System.Drawing.Size(680, 23);
+            cbDllNamespaces.TabIndex = 15;
+            cbDllNamespaces.SelectedIndexChanged += cbDllNamespaces_SelectedIndexChanged;
+            // 
+            // btnLoadDll
+            // 
+            btnLoadDll.Location = new System.Drawing.Point(509, 4);
+            btnLoadDll.Margin = new System.Windows.Forms.Padding(4);
+            btnLoadDll.Name = "btnLoadDll";
+            btnLoadDll.Size = new System.Drawing.Size(88, 26);
+            btnLoadDll.TabIndex = 14;
+            btnLoadDll.Text = "Load DLL";
+            btnLoadDll.UseVisualStyleBackColor = true;
+            btnLoadDll.Click += btnLoadDll_Click;
+            // 
+            // txtDllFile
+            // 
+            txtDllFile.Location = new System.Drawing.Point(60, 7);
+            txtDllFile.Margin = new System.Windows.Forms.Padding(4);
+            txtDllFile.Name = "txtDllFile";
+            txtDllFile.Size = new System.Drawing.Size(441, 23);
+            txtDllFile.TabIndex = 13;
+            // 
+            // lblDllFile
+            // 
+            lblDllFile.AutoSize = true;
+            lblDllFile.Location = new System.Drawing.Point(7, 10);
+            lblDllFile.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            lblDllFile.Name = "lblDllFile";
+            lblDllFile.Size = new System.Drawing.Size(45, 15);
+            lblDllFile.TabIndex = 12;
+            lblDllFile.Text = "Dll File:";
+            // 
             // btnSortInputByZa
             // 
             btnSortInputByZa.Location = new System.Drawing.Point(382, 520);
@@ -1147,15 +1299,16 @@
             btnSortInputByAz.UseVisualStyleBackColor = true;
             btnSortInputByAz.Click += btnSortInputByAz_Click;
             // 
-            // chkOpenApiCarmelcase
+            // btnOpenapilastConfig
             // 
-            chkOpenApiCarmelcase.AutoSize = true;
-            chkOpenApiCarmelcase.Location = new System.Drawing.Point(355, 120);
-            chkOpenApiCarmelcase.Name = "chkOpenApiCarmelcase";
-            chkOpenApiCarmelcase.Size = new System.Drawing.Size(173, 19);
-            chkOpenApiCarmelcase.TabIndex = 16;
-            chkOpenApiCarmelcase.Text = "Converter para Carmel Case";
-            chkOpenApiCarmelcase.UseVisualStyleBackColor = true;
+            btnOpenapilastConfig.Location = new System.Drawing.Point(711, 43);
+            btnOpenapilastConfig.Margin = new System.Windows.Forms.Padding(4);
+            btnOpenapilastConfig.Name = "btnOpenapilastConfig";
+            btnOpenapilastConfig.Size = new System.Drawing.Size(88, 26);
+            btnOpenapilastConfig.TabIndex = 17;
+            btnOpenapilastConfig.Text = "Load Last";
+            btnOpenapilastConfig.UseVisualStyleBackColor = true;
+            btnOpenapilastConfig.Click += btnOpenapilastConfig_Click;
             // 
             // FrmText
             // 
@@ -1189,6 +1342,8 @@
             tpAction.PerformLayout();
             tpOpenApi.ResumeLayout(false);
             tpOpenApi.PerformLayout();
+            tpDll.ResumeLayout(false);
+            tpDll.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -1288,6 +1443,19 @@
         private System.Windows.Forms.Label lblNamespace;
         private System.Windows.Forms.Button btnOpenApiObjctsGenerate;
         private System.Windows.Forms.CheckBox chkOpenApiCarmelcase;
+        private System.Windows.Forms.TabPage tpDll;
+        private System.Windows.Forms.Button btnLoadDll;
+        private System.Windows.Forms.TextBox txtDllFile;
+        private System.Windows.Forms.Label lblDllFile;
+        private System.Windows.Forms.Label lblDllNamespace;
+        private System.Windows.Forms.ComboBox cbDllNamespaces;
+        private System.Windows.Forms.Button btnDllParserEntitisMap;
+        private System.Windows.Forms.TextBox txtDllSelectNamespace;
+        private System.Windows.Forms.Label lblDllSelectNamespace;
+        private System.Windows.Forms.TextBox txtDllRemoveFromObjectName;
+        private System.Windows.Forms.Label lblDllRemoveFromObjectName;
+        private System.Windows.Forms.CheckBox chkDllToLower;
+        private System.Windows.Forms.Button btnOpenapilastConfig;
     }
 }
 

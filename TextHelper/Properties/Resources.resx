@@ -180,4 +180,10 @@
   <data name="NoOpenapiNamespace" xml:space="preserve">
     <value>Enter a Namespace</value>
   </data>
+  <data name="NoDllFilePath" xml:space="preserve">
+    <value>No Dll File Path</value>
+  </data>
+  <data name="NoDllNamespace" xml:space="preserve">
+    <value>Select Namespace required</value>
+  </data>
 </root>
