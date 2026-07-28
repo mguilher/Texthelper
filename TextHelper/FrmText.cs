@@ -862,7 +862,7 @@ namespace TextHelper
                 }
 
                 var helper = new PropertyParser();
-                txtOutput.Text = helper.JsonToClass(txtInput.Text);
+                txtOutput.Text = helper.JsonToClass(txtInput.Text, chkCustomIsNewtonsoft.Checked);
 
             }
             catch (Exception ex)
@@ -1166,13 +1166,21 @@ namespace TextHelper
                 return;
             }
 
-            var parser = new OpenApiParser();
-            //parser.Parse(txtOpenApiJsonPath.Text, txtNamespace.Text, txtFolderObjectsPath.Text, chkOpenApiCarmelcase.Checked);
-            txtOutput.Text = parser.MakeClasses(txtOpenApiJsonPath.Text, txtNamespace.Text, txtFolderObjectsPath.Text, chkOpenApiCarmelcase.Checked);
+            try
+            {
+                var parser = new OpenApiParser(msg => txtOutput.Text += msg + Environment.NewLine);
+                //parser.Parse(txtOpenApiJsonPath.Text, txtNamespace.Text, txtFolderObjectsPath.Text, chkOpenApiCarmelcase.Checked);
+                txtOutput.Text = parser.MakeClasses(txtOpenApiJsonPath.Text, txtNamespace.Text, txtFolderObjectsPath.Text, chkOpenApiCarmelcase.Checked);
 
-            var values = new string[] { txtOpenApiJsonPath.Text, txtNamespace.Text, txtFolderObjectsPath.Text, chkOpenApiCarmelcase.Checked.ToString() };
+                var values = new string[] { txtOpenApiJsonPath.Text, txtNamespace.Text, txtFolderObjectsPath.Text, chkOpenApiCarmelcase.Checked.ToString() };
 
-            File.WriteAllLines("OpenApiLastConfig.txt", values);
+                File.WriteAllLines("OpenApiLastConfig.txt", values);
+            }
+            catch (Exception ex)
+            {
+                txtOutput.Text = ex.ToString();
+            }
+
         }
 
         private void btnObjectsFolderSelect_Click(object sender, EventArgs e)
@@ -1267,6 +1275,45 @@ namespace TextHelper
                     txtNamespace.Text = values[1];
                     txtFolderObjectsPath.Text = values[2];
                     chkOpenApiCarmelcase.Checked = bool.Parse(values[3]);
+                }
+            }
+        }
+
+        private void btnOpenApiExtractJson_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtOpenApiJsonPath.Text))
+            {
+                MessageBox.Show(Resources.NoOpiApiJson, Resources.Alert);
+                return;
+            }
+
+
+            try
+            {
+                var parser = new OpenApiParser(msg => txtOutput.Text += msg + Environment.NewLine);
+                txtOutput.Text = parser.ExtractJson(txtOpenApiJsonPath.Text);
+            }
+            catch (Exception ex)
+            {
+                txtOutput.Text = ex.ToString();
+            }
+        }
+
+        private void btnFileLoad_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog dlg = new OpenFileDialog
+            {
+                Filter = "All files (*.*)|*.*",
+                FilterIndex = 1
+            };
+
+            if (dlg.ShowDialog() == DialogResult.OK)
+            {
+                txtFileLoad.Text = dlg.FileName;
+
+                if (File.Exists(txtFileLoad.Text))
+                {
+                    txtInput.Text = File.ReadAllText(txtFileLoad.Text);
                 }
             }
         }

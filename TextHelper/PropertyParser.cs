@@ -206,59 +206,141 @@ namespace TextHelper
             return sb.ToString();
         }
 
-        public string JsonToClass(string json)
+        public string JsonToClass(string json, bool isNewtonsoft)
         {
+            if(json.StartsWith("["))
+            {
+                json = $"{{\"Root\":{json}}}";
+            }
             JObject jobj = JObject.Parse(json);
-
-            var properties = jobj.Properties();
             var sb = new StringBuilder();
+            var processedClasses = new HashSet<string>();
 
-            sb.AppendLine($"public class RootProxy\r\n    {{");
+            sb.AppendLine("public class RootProxy\r\n    {");
             sb.AppendLine();
+            ProcessJsonProperties(jobj.Properties(), sb, isNewtonsoft);
+            sb.AppendLine("}");
 
+            // Generate nested classes recursively
+            GenerateNestedClasses(jobj.Properties(), sb, processedClasses, isNewtonsoft);
+
+            return sb.ToString();
+        }
+
+        private void ProcessJsonProperties(IEnumerable<JProperty> properties, StringBuilder sb, bool isNewtonsoft)
+        {
             foreach (JProperty property in properties)
             {
-                sb.AppendLine($"[JsonProperty(\"{property.Name}\")]");
+                if (isNewtonsoft)
+                    sb.AppendLine($"[JsonProperty(\"{property.Name}\")]");
+                else
+                    sb.AppendLine($"[JsonPropertyName(\"{property.Name}\")]");
+                string propertyType = GetPropertyType(property);
+                sb.AppendLine($"public {propertyType} {ToName(property.Name)} {{ get; set; }}");
+                sb.AppendLine();
+            }
+        }
 
-                if (property.Value.Type == JTokenType.String)
+        private void GenerateNestedClasses(IEnumerable<JProperty> properties, StringBuilder sb, HashSet<string> processedClasses, bool isNewtonsoft)
+        {
+            foreach (JProperty property in properties)
+            {
+                if (property.Value.Type == JTokenType.Object)
                 {
-                    sb.AppendLine($"public string {ToName(property.Name)} {{ get; set; }}");
-                }
-                else if (property.Value.Type == JTokenType.Integer)
-                {
-                    sb.AppendLine($"public int {ToName(property.Name)} {{ get; set; }}");
-                }
-                else if (property.Value.Type == JTokenType.Float)
-                {
-                    sb.AppendLine($"public double {ToName(property.Name)} {{ get; set; }}");
-                }
-                else if (property.Value.Type == JTokenType.Boolean)
-                {
-                    sb.AppendLine($"public bool {ToName(property.Name)} {{ get; set; }}");
-                }
-                else if (property.Value.Type == JTokenType.Date)
-                {
-                    sb.AppendLine($"public DateTime {ToName(property.Name)} {{ get; set; }}");
+                    string className = ToName(property.Name);
+
+                    if (processedClasses.Contains(className))
+                        continue;
+
+                    processedClasses.Add(className);
+
+                    sb.AppendLine();
+                    sb.AppendLine($"public class {className}\r\n    {{");
+                    sb.AppendLine();
+
+                    var nestedProperties = ((JObject)property.Value).Properties();
+                    ProcessJsonProperties(nestedProperties, sb, isNewtonsoft);
+
+                    sb.AppendLine("}");
+
+                    // Recursively process nested objects
+                    GenerateNestedClasses(nestedProperties, sb, processedClasses, isNewtonsoft);
                 }
                 else if (property.Value.Type == JTokenType.Array)
                 {
-                    sb.AppendLine($"public List<string> {ToName(property.Name)} {{ get; set; }}");
+                    var array = (JArray)property.Value;
+                    var element = (JObject)array.Where(a => a.Type == JTokenType.Object).FirstOrDefault();
+
+                    if (element != null)
+                    {
+                        string className = ToName(property.Name);
+
+                        if(className.EndsWith('s'))
+                        {
+                            className = className.Substring(0, className.Length - 1);
+                        }
+
+                        if (processedClasses.Contains(className))
+                            continue;
+
+                        processedClasses.Add(className);
+
+                        sb.AppendLine();
+                        sb.AppendLine($"public class {className}\r\n    {{");
+                        sb.AppendLine();
+
+                        var nestedProperties = element.Properties();
+                        ProcessJsonProperties(nestedProperties, sb, isNewtonsoft);
+
+                        sb.AppendLine("}");
+
+                        // Recursively process nested objects
+                        GenerateNestedClasses(nestedProperties, sb, processedClasses, isNewtonsoft);
+                    }
                 }
-                else if (property.Value.Type == JTokenType.Object)
-                {
-                    sb.AppendLine($"public object {ToName(property.Name)} {{ get; set; }}");
-                }
-                else
-                {
-                    sb.AppendLine($"public string {ToName(property.Name)} {{ get; set; }}");
-                }
-                sb.AppendLine();
+
+            }
+        }
+
+        private string GetPropertyTypeArray(JProperty property)
+        {
+            string name = property.Name;
+            if (name.EndsWith("s"))
+            {
+                name = name.Substring(0, name.Length - 1);
             }
 
+            string type = ToName(name);
 
-            sb.AppendLine("}");
+            if (property.Value.First != null)
+            {
+                type = property.Value.First.Type switch
+                {
+                    JTokenType.String => "string",
+                    JTokenType.Integer => "int",
+                    JTokenType.Float => "double",
+                    JTokenType.Boolean => "bool",
+                    JTokenType.Date => "DateTime",
+                    JTokenType.Object => ToName(name),
+                    _ => "string"
+                };
+            }
+            return $"List<{type}>";
+        }
 
-            return sb.ToString();
+        private string GetPropertyType(JProperty property)
+        {
+            return property.Value.Type switch
+            {
+                JTokenType.String => "string",
+                JTokenType.Integer => "int",
+                JTokenType.Float => "double",
+                JTokenType.Boolean => "bool",
+                JTokenType.Date => "DateTime",
+                JTokenType.Array => GetPropertyTypeArray(property),
+                JTokenType.Object => ToName(property.Name),
+                _ => "string"
+            };
         }
     }
 }

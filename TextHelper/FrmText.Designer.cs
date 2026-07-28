@@ -94,6 +94,7 @@
             txtPathCsv = new System.Windows.Forms.TextBox();
             lblPathCsv = new System.Windows.Forms.Label();
             tpAction = new System.Windows.Forms.TabPage();
+            chkCustomIsNewtonsoft = new System.Windows.Forms.CheckBox();
             btnPropertiesToTypescript = new System.Windows.Forms.Button();
             btnPropertiesToTemplate = new System.Windows.Forms.Button();
             btnPropertiesToState = new System.Windows.Forms.Button();
@@ -110,6 +111,8 @@
             btnPropertiesToList = new System.Windows.Forms.Button();
             btnTableSqlToClass = new System.Windows.Forms.Button();
             tpOpenApi = new System.Windows.Forms.TabPage();
+            btnOpenApiExtractJson = new System.Windows.Forms.Button();
+            btnOpenapilastConfig = new System.Windows.Forms.Button();
             chkOpenApiCarmelcase = new System.Windows.Forms.CheckBox();
             btnOpenApiObjctsGenerate = new System.Windows.Forms.Button();
             txtNamespace = new System.Windows.Forms.TextBox();
@@ -134,7 +137,9 @@
             lblDllFile = new System.Windows.Forms.Label();
             btnSortInputByZa = new System.Windows.Forms.Button();
             btnSortInputByAz = new System.Windows.Forms.Button();
-            btnOpenapilastConfig = new System.Windows.Forms.Button();
+            btnFileLoad = new System.Windows.Forms.Button();
+            txtFileLoad = new System.Windows.Forms.TextBox();
+            lblFileLoad = new System.Windows.Forms.Label();
             tcOptions.SuspendLayout();
             tpReplace.SuspendLayout();
             tpTemplate.SuspendLayout();
@@ -461,6 +466,9 @@
             // 
             // tpReplace
             // 
+            tpReplace.Controls.Add(btnFileLoad);
+            tpReplace.Controls.Add(txtFileLoad);
+            tpReplace.Controls.Add(lblFileLoad);
             tpReplace.Controls.Add(chkOnlyFilesName);
             tpReplace.Controls.Add(chkListFilesPath);
             tpReplace.Controls.Add(btnFileList);
@@ -523,7 +531,7 @@
             // 
             // btnTrimList
             // 
-            btnTrimList.Location = new System.Drawing.Point(429, 157);
+            btnTrimList.Location = new System.Drawing.Point(429, 122);
             btnTrimList.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             btnTrimList.Name = "btnTrimList";
             btnTrimList.Size = new System.Drawing.Size(113, 29);
@@ -535,7 +543,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new System.Drawing.Point(32, 194);
+            label1.Location = new System.Drawing.Point(45, 155);
             label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new System.Drawing.Size(320, 15);
@@ -544,7 +552,7 @@
             // 
             // btnReplicate
             // 
-            btnReplicate.Location = new System.Drawing.Point(266, 164);
+            btnReplicate.Location = new System.Drawing.Point(279, 125);
             btnReplicate.Margin = new System.Windows.Forms.Padding(4);
             btnReplicate.Name = "btnReplicate";
             btnReplicate.Size = new System.Drawing.Size(88, 26);
@@ -556,7 +564,7 @@
             // lblQuantityReplicate
             // 
             lblQuantityReplicate.AutoSize = true;
-            lblQuantityReplicate.Location = new System.Drawing.Point(11, 171);
+            lblQuantityReplicate.Location = new System.Drawing.Point(24, 132);
             lblQuantityReplicate.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             lblQuantityReplicate.Name = "lblQuantityReplicate";
             lblQuantityReplicate.Size = new System.Drawing.Size(118, 15);
@@ -565,7 +573,7 @@
             // 
             // txtQuantityReplicate
             // 
-            txtQuantityReplicate.Location = new System.Drawing.Point(143, 167);
+            txtQuantityReplicate.Location = new System.Drawing.Point(156, 128);
             txtQuantityReplicate.Margin = new System.Windows.Forms.Padding(4);
             txtQuantityReplicate.Name = "txtQuantityReplicate";
             txtQuantityReplicate.Size = new System.Drawing.Size(116, 23);
@@ -606,7 +614,6 @@
             // lbTokens
             // 
             lbTokens.FormattingEnabled = true;
-            lbTokens.ItemHeight = 15;
             lbTokens.Location = new System.Drawing.Point(14, 62);
             lbTokens.Margin = new System.Windows.Forms.Padding(4);
             lbTokens.Name = "lbTokens";
@@ -842,6 +849,7 @@
             // 
             // tpAction
             // 
+            tpAction.Controls.Add(chkCustomIsNewtonsoft);
             tpAction.Controls.Add(btnPropertiesToTypescript);
             tpAction.Controls.Add(btnPropertiesToTemplate);
             tpAction.Controls.Add(btnPropertiesToState);
@@ -870,6 +878,16 @@
             tpAction.TabIndex = 4;
             tpAction.Text = "Custom Actions";
             tpAction.UseVisualStyleBackColor = true;
+            // 
+            // chkCustomIsNewtonsoft
+            // 
+            chkCustomIsNewtonsoft.AutoSize = true;
+            chkCustomIsNewtonsoft.Location = new System.Drawing.Point(302, 28);
+            chkCustomIsNewtonsoft.Name = "chkCustomIsNewtonsoft";
+            chkCustomIsNewtonsoft.Size = new System.Drawing.Size(110, 19);
+            chkCustomIsNewtonsoft.TabIndex = 48;
+            chkCustomIsNewtonsoft.Text = "Use Newtonsoft";
+            chkCustomIsNewtonsoft.UseVisualStyleBackColor = true;
             // 
             // btnPropertiesToTypescript
             // 
@@ -1005,7 +1023,7 @@
             btnJsonToClass.Location = new System.Drawing.Point(171, 22);
             btnJsonToClass.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             btnJsonToClass.Name = "btnJsonToClass";
-            btnJsonToClass.Size = new System.Drawing.Size(172, 29);
+            btnJsonToClass.Size = new System.Drawing.Size(114, 29);
             btnJsonToClass.TabIndex = 38;
             btnJsonToClass.Text = "JSON To Class";
             btnJsonToClass.UseVisualStyleBackColor = true;
@@ -1035,6 +1053,7 @@
             // 
             // tpOpenApi
             // 
+            tpOpenApi.Controls.Add(btnOpenApiExtractJson);
             tpOpenApi.Controls.Add(btnOpenapilastConfig);
             tpOpenApi.Controls.Add(chkOpenApiCarmelcase);
             tpOpenApi.Controls.Add(btnOpenApiObjctsGenerate);
@@ -1053,6 +1072,29 @@
             tpOpenApi.TabIndex = 5;
             tpOpenApi.Text = "OpenApi";
             tpOpenApi.UseVisualStyleBackColor = true;
+            // 
+            // btnOpenApiExtractJson
+            // 
+            btnOpenApiExtractJson.Location = new System.Drawing.Point(302, 175);
+            btnOpenApiExtractJson.Margin = new System.Windows.Forms.Padding(4);
+            btnOpenApiExtractJson.Name = "btnOpenApiExtractJson";
+            btnOpenApiExtractJson.Size = new System.Drawing.Size(236, 26);
+            btnOpenApiExtractJson.TabIndex = 18;
+            btnOpenApiExtractJson.Text = "Extract OpenAPI Json From Web Json";
+            btnOpenApiExtractJson.UseVisualStyleBackColor = true;
+            btnOpenApiExtractJson.UseWaitCursor = true;
+            btnOpenApiExtractJson.Click += btnOpenApiExtractJson_Click;
+            // 
+            // btnOpenapilastConfig
+            // 
+            btnOpenapilastConfig.Location = new System.Drawing.Point(711, 43);
+            btnOpenapilastConfig.Margin = new System.Windows.Forms.Padding(4);
+            btnOpenapilastConfig.Name = "btnOpenapilastConfig";
+            btnOpenapilastConfig.Size = new System.Drawing.Size(88, 26);
+            btnOpenapilastConfig.TabIndex = 17;
+            btnOpenapilastConfig.Text = "Load Last";
+            btnOpenapilastConfig.UseVisualStyleBackColor = true;
+            btnOpenapilastConfig.Click += btnOpenapilastConfig_Click;
             // 
             // chkOpenApiCarmelcase
             // 
@@ -1299,16 +1341,34 @@
             btnSortInputByAz.UseVisualStyleBackColor = true;
             btnSortInputByAz.Click += btnSortInputByAz_Click;
             // 
-            // btnOpenapilastConfig
+            // btnFileLoad
             // 
-            btnOpenapilastConfig.Location = new System.Drawing.Point(711, 43);
-            btnOpenapilastConfig.Margin = new System.Windows.Forms.Padding(4);
-            btnOpenapilastConfig.Name = "btnOpenapilastConfig";
-            btnOpenapilastConfig.Size = new System.Drawing.Size(88, 26);
-            btnOpenapilastConfig.TabIndex = 17;
-            btnOpenapilastConfig.Text = "Load Last";
-            btnOpenapilastConfig.UseVisualStyleBackColor = true;
-            btnOpenapilastConfig.Click += btnOpenapilastConfig_Click;
+            btnFileLoad.Location = new System.Drawing.Point(484, 204);
+            btnFileLoad.Margin = new System.Windows.Forms.Padding(4);
+            btnFileLoad.Name = "btnFileLoad";
+            btnFileLoad.Size = new System.Drawing.Size(88, 26);
+            btnFileLoad.TabIndex = 41;
+            btnFileLoad.Text = "Load File";
+            btnFileLoad.UseVisualStyleBackColor = true;
+            btnFileLoad.Click += btnFileLoad_Click;
+            // 
+            // txtFileLoad
+            // 
+            txtFileLoad.Location = new System.Drawing.Point(67, 204);
+            txtFileLoad.Margin = new System.Windows.Forms.Padding(4);
+            txtFileLoad.Name = "txtFileLoad";
+            txtFileLoad.Size = new System.Drawing.Size(409, 23);
+            txtFileLoad.TabIndex = 40;
+            // 
+            // lblFileLoad
+            // 
+            lblFileLoad.AutoSize = true;
+            lblFileLoad.Location = new System.Drawing.Point(4, 207);
+            lblFileLoad.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            lblFileLoad.Name = "lblFileLoad";
+            lblFileLoad.Size = new System.Drawing.Size(55, 15);
+            lblFileLoad.TabIndex = 39;
+            lblFileLoad.Text = "File path:";
             // 
             // FrmText
             // 
@@ -1456,6 +1516,11 @@
         private System.Windows.Forms.Label lblDllRemoveFromObjectName;
         private System.Windows.Forms.CheckBox chkDllToLower;
         private System.Windows.Forms.Button btnOpenapilastConfig;
+        private System.Windows.Forms.Button btnOpenApiExtractJson;
+        private System.Windows.Forms.CheckBox chkCustomIsNewtonsoft;
+        private System.Windows.Forms.Button btnFileLoad;
+        private System.Windows.Forms.TextBox txtFileLoad;
+        private System.Windows.Forms.Label lblFileLoad;
     }
 }
 

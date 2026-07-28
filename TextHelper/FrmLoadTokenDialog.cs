@@ -20,6 +20,7 @@ namespace TextHelper
 
         private string _InnerSeparator;
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string Result { get; set; }
 
         private void btnLoadTokensCancel_Click(object sender, EventArgs e)

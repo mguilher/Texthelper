@@ -36,6 +36,14 @@ namespace TextHelper
                 return $"{ToPascal(p1)}{ToPascal(p2)}";
             }
 
+            if (name.Contains("-"))
+            {
+                string p1 = name.Substring(0, name.IndexOf("-"));
+                string p2 = name.Substring(name.IndexOf("-") + 1);
+
+                return $"{ToPascal(p1)}{ToPascal(p2)}";
+            }
+
             return ToPascal(name);
         }
 
